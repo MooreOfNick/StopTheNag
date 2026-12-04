@@ -1,10 +1,16 @@
 import { convert } from "./src/convert.js";
 
+// Order matters: exception rules ("@@" / "#@#") compile to Safari's
+// "ignore-previous-rules", which disables *every* earlier rule on that
+// domain. The app-banner list goes first so its exceptions can't switch off
+// cookie-notice rules.
 const LISTS = [
+  "../data/vendor/adguard-mobile-app.txt",
   "../data/vendor/fanboy-cookiemonster.txt",
   "../data/generic.txt",
   "../data/third-party.txt",
   "../data/site-specific.txt",
+  "../data/app-banners.txt",
 ];
 
 const IGNORE_LIST = "../data/ignored.txt";

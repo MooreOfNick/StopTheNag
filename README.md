@@ -2,7 +2,7 @@
   <a href="https://oblador.github.io/hush/"><img src="https://user-images.githubusercontent.com/378279/102943111-6dfe0500-44b7-11eb-9e9a-1c77d53a04ab.png" width="256" height="256"></a>
   <h1>Hush</h1>
   <p>
-    <b>Block nags to accept cookies and privacy invasive tracking in Safari</b>
+    <b>Block nags to accept cookies, privacy invasive tracking and "open in app" banners in Safari</b>
   </p>
   <br>
   <br>
@@ -55,6 +55,9 @@ Hush is written in Apple's latest programming paradigm Swift UI and has native s
 
 ### Tiny
 The app download clocks in at less than half a megabyte.
+
+### No "Open in app" banners
+This fork also hides the "Open in the app" / "Get the app" banners that websites put at the top or bottom of pages on iOS, using [AdGuard's Mobile App banners filter](https://github.com/AdguardTeam/AdguardFilters/tree/master/AnnoyancesFilter/MobileApp) plus a few Hush-maintained rules in `data/app-banners.txt`. Apple's built-in Smart App Banner (the one Safari itself draws from a page's `apple-itunes-app` meta tag) can't be removed by a content blocker.
 
 ## FAQ
 
@@ -114,3 +117,5 @@ make blocklist
 Hush: [MIT License](http://opensource.org/licenses/mit-license.html). © Joel Arvidsson 2020-present
 
 [Fanboy List](https://easylist.to): [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). © Rick Petnel and contributors 2005
+
+[AdGuard Filters](https://github.com/AdguardTeam/AdguardFilters): [GPL-3.0](https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE). © AdGuard
