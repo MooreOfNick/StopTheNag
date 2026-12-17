@@ -7,9 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A43F418525975CFD0043E80E /* HushUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43F418425975CFD0043E80E /* HushUITests.swift */; };
-		A4D9A0FF258A02B4009D7004 /* HushApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D9A0EC258A02B2009D7004 /* HushApp.swift */; };
-		A4D9A100258A02B4009D7004 /* HushApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D9A0EC258A02B2009D7004 /* HushApp.swift */; };
+		A43F418525975CFD0043E80E /* StopTheNagUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43F418425975CFD0043E80E /* StopTheNagUITests.swift */; };
+		A4D9A0FF258A02B4009D7004 /* StopTheNagApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D9A0EC258A02B2009D7004 /* StopTheNagApp.swift */; };
+		A4D9A100258A02B4009D7004 /* StopTheNagApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D9A0EC258A02B2009D7004 /* StopTheNagApp.swift */; };
 		A4D9A103258A02B4009D7004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A4D9A0EE258A02B4009D7004 /* Assets.xcassets */; };
 		A4D9A104258A02B4009D7004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A4D9A0EE258A02B4009D7004 /* Assets.xcassets */; };
 		A4D9A116258A0340009D7004 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A4D9A115258A0340009D7004 /* Cocoa.framework */; };
@@ -37,7 +37,7 @@
 			containerPortal = A4D9A0E7258A02B2009D7004 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A4D9A0F2258A02B4009D7004;
-			remoteInfo = "Hush iOS";
+			remoteInfo = "StopTheNag iOS";
 		};
 		A4D9A11E258A0340009D7004 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -81,14 +81,14 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		A43F418225975CFD0043E80E /* HushUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HushUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		A43F418425975CFD0043E80E /* HushUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushUITests.swift; sourceTree = "<group>"; };
+		A43F418225975CFD0043E80E /* StopTheNagUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StopTheNagUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A43F418425975CFD0043E80E /* StopTheNagUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopTheNagUITests.swift; sourceTree = "<group>"; };
 		A43F418625975CFD0043E80E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A4D9A0EC258A02B2009D7004 /* HushApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HushApp.swift; sourceTree = "<group>"; };
+		A4D9A0EC258A02B2009D7004 /* StopTheNagApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopTheNagApp.swift; sourceTree = "<group>"; };
 		A4D9A0EE258A02B4009D7004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A4D9A0F3258A02B4009D7004 /* Hush.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hush.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A4D9A0F3258A02B4009D7004 /* Stop The Nag.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Stop The Nag.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A4D9A0F6258A02B4009D7004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		A4D9A0FB258A02B4009D7004 /* Hush.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hush.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A4D9A0FB258A02B4009D7004 /* Stop The Nag.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Stop The Nag.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A4D9A0FD258A02B4009D7004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A4D9A0FE258A02B4009D7004 /* macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = macOS.entitlements; sourceTree = "<group>"; };
 		A4D9A113258A0340009D7004 /* ContentBlocker macOS.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "ContentBlocker macOS.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -147,13 +147,13 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A43F418325975CFD0043E80E /* HushUITests */ = {
+		A43F418325975CFD0043E80E /* StopTheNagUITests */ = {
 			isa = PBXGroup;
 			children = (
-				A43F418425975CFD0043E80E /* HushUITests.swift */,
+				A43F418425975CFD0043E80E /* StopTheNagUITests.swift */,
 				A43F418625975CFD0043E80E /* Info.plist */,
 			);
-			path = HushUITests;
+			path = StopTheNagUITests;
 			sourceTree = "<group>";
 		};
 		A4D9A0E6258A02B2009D7004 = {
@@ -162,7 +162,7 @@
 				A4D9A0EB258A02B2009D7004 /* Shared */,
 				A4D9A0F5258A02B4009D7004 /* iOS */,
 				A4D9A0FC258A02B4009D7004 /* macOS */,
-				A43F418325975CFD0043E80E /* HushUITests */,
+				A43F418325975CFD0043E80E /* StopTheNagUITests */,
 				A4D9A114258A0340009D7004 /* Frameworks */,
 				A4D9A0F4258A02B4009D7004 /* Products */,
 			);
@@ -171,7 +171,7 @@
 		A4D9A0EB258A02B2009D7004 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				A4D9A0EC258A02B2009D7004 /* HushApp.swift */,
+				A4D9A0EC258A02B2009D7004 /* StopTheNagApp.swift */,
 				A4D9A11A258A0340009D7004 /* ContentBlockerRequestHandler.swift */,
 				A4D9A153258A06F4009D7004 /* Extensions */,
 				A4D9A155258A06F4009D7004 /* Models */,
@@ -184,11 +184,11 @@
 		A4D9A0F4258A02B4009D7004 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A4D9A0F3258A02B4009D7004 /* Hush.app */,
-				A4D9A0FB258A02B4009D7004 /* Hush.app */,
+				A4D9A0F3258A02B4009D7004 /* Stop The Nag.app */,
+				A4D9A0FB258A02B4009D7004 /* Stop The Nag.app */,
 				A4D9A113258A0340009D7004 /* ContentBlocker macOS.appex */,
 				A4D9A12C258A0376009D7004 /* ContentBlocker iOS.appex */,
-				A43F418225975CFD0043E80E /* HushUITests.xctest */,
+				A43F418225975CFD0043E80E /* StopTheNagUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -268,9 +268,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A43F418125975CFD0043E80E /* HushUITests */ = {
+		A43F418125975CFD0043E80E /* StopTheNagUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A43F418925975CFD0043E80E /* Build configuration list for PBXNativeTarget "HushUITests" */;
+			buildConfigurationList = A43F418925975CFD0043E80E /* Build configuration list for PBXNativeTarget "StopTheNagUITests" */;
 			buildPhases = (
 				A43F417E25975CFD0043E80E /* Sources */,
 				A43F417F25975CFD0043E80E /* Frameworks */,
@@ -281,14 +281,14 @@
 			dependencies = (
 				A43F418825975CFD0043E80E /* PBXTargetDependency */,
 			);
-			name = HushUITests;
-			productName = HushUITests;
-			productReference = A43F418225975CFD0043E80E /* HushUITests.xctest */;
+			name = StopTheNagUITests;
+			productName = StopTheNagUITests;
+			productReference = A43F418225975CFD0043E80E /* StopTheNagUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-		A4D9A0F2258A02B4009D7004 /* Hush iOS */ = {
+		A4D9A0F2258A02B4009D7004 /* StopTheNag iOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A4D9A107258A02B4009D7004 /* Build configuration list for PBXNativeTarget "Hush iOS" */;
+			buildConfigurationList = A4D9A107258A02B4009D7004 /* Build configuration list for PBXNativeTarget "StopTheNag iOS" */;
 			buildPhases = (
 				A4D9A0EF258A02B4009D7004 /* Sources */,
 				A4D9A0F0258A02B4009D7004 /* Frameworks */,
@@ -300,14 +300,14 @@
 			dependencies = (
 				A4D9A134258A0376009D7004 /* PBXTargetDependency */,
 			);
-			name = "Hush iOS";
-			productName = "Hush (iOS)";
-			productReference = A4D9A0F3258A02B4009D7004 /* Hush.app */;
+			name = "StopTheNag iOS";
+			productName = "StopTheNag (iOS)";
+			productReference = A4D9A0F3258A02B4009D7004 /* Stop The Nag.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A4D9A0FA258A02B4009D7004 /* Hush macOS */ = {
+		A4D9A0FA258A02B4009D7004 /* StopTheNag macOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A4D9A10A258A02B4009D7004 /* Build configuration list for PBXNativeTarget "Hush macOS" */;
+			buildConfigurationList = A4D9A10A258A02B4009D7004 /* Build configuration list for PBXNativeTarget "StopTheNag macOS" */;
 			buildPhases = (
 				A4D9A0F7258A02B4009D7004 /* Sources */,
 				A4D9A0F8258A02B4009D7004 /* Frameworks */,
@@ -319,9 +319,9 @@
 			dependencies = (
 				A4D9A11F258A0340009D7004 /* PBXTargetDependency */,
 			);
-			name = "Hush macOS";
-			productName = "Hush (macOS)";
-			productReference = A4D9A0FB258A02B4009D7004 /* Hush.app */;
+			name = "StopTheNag macOS";
+			productName = "StopTheNag (macOS)";
+			productReference = A4D9A0FB258A02B4009D7004 /* Stop The Nag.app */;
 			productType = "com.apple.product-type.application";
 		};
 		A4D9A112258A0340009D7004 /* ContentBlocker macOS */ = {
@@ -387,7 +387,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A4D9A0EA258A02B2009D7004 /* Build configuration list for PBXProject "Hush" */;
+			buildConfigurationList = A4D9A0EA258A02B2009D7004 /* Build configuration list for PBXProject "StopTheNag" */;
 			compatibilityVersion = "Xcode 9.3";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -400,11 +400,11 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A4D9A0F2258A02B4009D7004 /* Hush iOS */,
+				A4D9A0F2258A02B4009D7004 /* StopTheNag iOS */,
 				A4D9A12B258A0376009D7004 /* ContentBlocker iOS */,
-				A4D9A0FA258A02B4009D7004 /* Hush macOS */,
+				A4D9A0FA258A02B4009D7004 /* StopTheNag macOS */,
 				A4D9A112258A0340009D7004 /* ContentBlocker macOS */,
-				A43F418125975CFD0043E80E /* HushUITests */,
+				A43F418125975CFD0043E80E /* StopTheNagUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -496,7 +496,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A43F418525975CFD0043E80E /* HushUITests.swift in Sources */,
+				A43F418525975CFD0043E80E /* StopTheNagUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -508,7 +508,7 @@
 				A4D9A15D258A06F4009D7004 /* AppState.swift in Sources */,
 				A4D9A15F258A06F4009D7004 /* InstructionsView.swift in Sources */,
 				A4D9A163258A06F4009D7004 /* ContentView.swift in Sources */,
-				A4D9A0FF258A02B4009D7004 /* HushApp.swift in Sources */,
+				A4D9A0FF258A02B4009D7004 /* StopTheNagApp.swift in Sources */,
 				A4D9A15B258A06F4009D7004 /* Colors.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -522,7 +522,7 @@
 				A4D9A15E258A06F4009D7004 /* AppState.swift in Sources */,
 				A4D9A164258A06F4009D7004 /* ContentView.swift in Sources */,
 				A4E2FFCB258A339700F0E52A /* AppDelegate.swift in Sources */,
-				A4D9A100258A02B4009D7004 /* HushApp.swift in Sources */,
+				A4D9A100258A02B4009D7004 /* StopTheNagApp.swift in Sources */,
 				A4D9A15C258A06F4009D7004 /* Colors.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -548,7 +548,7 @@
 /* Begin PBXTargetDependency section */
 		A43F418825975CFD0043E80E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = A4D9A0F2258A02B4009D7004 /* Hush iOS */;
+			target = A4D9A0F2258A02B4009D7004 /* StopTheNag iOS */;
 			targetProxy = A43F418725975CFD0043E80E /* PBXContainerItemProxy */;
 		};
 		A4D9A11F258A0340009D7004 /* PBXTargetDependency */ = {
@@ -568,20 +568,20 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = H28Z7NT4JR;
-				INFOPLIST_FILE = HushUITests/Info.plist;
+				DEVELOPMENT_TEAM = WCJD798FTU;
+				INFOPLIST_FILE = StopTheNagUITests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = se.oblador.HushUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mooreofnick.StopTheNagUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = "Hush iOS";
+				TEST_TARGET_NAME = "StopTheNag iOS";
 			};
 			name = Debug;
 		};
@@ -589,20 +589,20 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = H28Z7NT4JR;
-				INFOPLIST_FILE = HushUITests/Info.plist;
+				DEVELOPMENT_TEAM = WCJD798FTU;
+				INFOPLIST_FILE = StopTheNagUITests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = se.oblador.HushUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mooreofnick.StopTheNagUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = "Hush iOS";
+				TEST_TARGET_NAME = "StopTheNag iOS";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -726,7 +726,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 6;
-				DEVELOPMENT_TEAM = H28Z7NT4JR;
+				DEVELOPMENT_TEAM = WCJD798FTU;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = iOS/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -734,8 +734,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = se.oblador.Hush;
-				PRODUCT_NAME = Hush;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mooreofnick.StopTheNag;
+				PRODUCT_NAME = "Stop The Nag";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -750,7 +750,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 6;
-				DEVELOPMENT_TEAM = H28Z7NT4JR;
+				DEVELOPMENT_TEAM = WCJD798FTU;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = iOS/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -758,8 +758,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = se.oblador.Hush;
-				PRODUCT_NAME = Hush;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mooreofnick.StopTheNag;
+				PRODUCT_NAME = "Stop The Nag";
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -778,7 +778,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 8;
-				DEVELOPMENT_TEAM = H28Z7NT4JR;
+				DEVELOPMENT_TEAM = WCJD798FTU;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = macOS/Info.plist;
@@ -786,9 +786,9 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				PRODUCT_BUNDLE_IDENTIFIER = se.oblador.Hush;
-				PRODUCT_NAME = Hush;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mooreofnick.StopTheNag;
+				PRODUCT_NAME = "Stop The Nag";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
 			};
@@ -805,7 +805,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 8;
-				DEVELOPMENT_TEAM = H28Z7NT4JR;
+				DEVELOPMENT_TEAM = WCJD798FTU;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = macOS/Info.plist;
@@ -813,9 +813,9 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				PRODUCT_BUNDLE_IDENTIFIER = se.oblador.Hush;
-				PRODUCT_NAME = Hush;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mooreofnick.StopTheNag;
+				PRODUCT_NAME = "Stop The Nag";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
 			};
@@ -828,7 +828,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 8;
-				DEVELOPMENT_TEAM = H28Z7NT4JR;
+				DEVELOPMENT_TEAM = WCJD798FTU;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = macOS/ContentBlocker/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -836,8 +836,8 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				PRODUCT_BUNDLE_IDENTIFIER = se.oblador.Hush.ContentBlocker;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mooreofnick.StopTheNag.ContentBlocker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -852,7 +852,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 8;
-				DEVELOPMENT_TEAM = H28Z7NT4JR;
+				DEVELOPMENT_TEAM = WCJD798FTU;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = macOS/ContentBlocker/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -860,8 +860,8 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 11.0;
-				PRODUCT_BUNDLE_IDENTIFIER = se.oblador.Hush.ContentBlocker;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mooreofnick.StopTheNag.ContentBlocker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -874,7 +874,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 6;
-				DEVELOPMENT_TEAM = H28Z7NT4JR;
+				DEVELOPMENT_TEAM = WCJD798FTU;
 				INFOPLIST_FILE = iOS/ContentBlocker/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -882,7 +882,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = se.oblador.Hush.ContentBlocker;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mooreofnick.StopTheNag.ContentBlocker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -896,7 +896,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 6;
-				DEVELOPMENT_TEAM = H28Z7NT4JR;
+				DEVELOPMENT_TEAM = WCJD798FTU;
 				INFOPLIST_FILE = iOS/ContentBlocker/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -904,7 +904,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = se.oblador.Hush.ContentBlocker;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mooreofnick.StopTheNag.ContentBlocker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -917,7 +917,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A43F418925975CFD0043E80E /* Build configuration list for PBXNativeTarget "HushUITests" */ = {
+		A43F418925975CFD0043E80E /* Build configuration list for PBXNativeTarget "StopTheNagUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A43F418A25975CFD0043E80E /* Debug */,
@@ -926,7 +926,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A4D9A0EA258A02B2009D7004 /* Build configuration list for PBXProject "Hush" */ = {
+		A4D9A0EA258A02B2009D7004 /* Build configuration list for PBXProject "StopTheNag" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A4D9A105258A02B4009D7004 /* Debug */,
@@ -935,7 +935,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A4D9A107258A02B4009D7004 /* Build configuration list for PBXNativeTarget "Hush iOS" */ = {
+		A4D9A107258A02B4009D7004 /* Build configuration list for PBXNativeTarget "StopTheNag iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A4D9A108258A02B4009D7004 /* Debug */,
@@ -944,7 +944,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A4D9A10A258A02B4009D7004 /* Build configuration list for PBXNativeTarget "Hush macOS" */ = {
+		A4D9A10A258A02B4009D7004 /* Build configuration list for PBXNativeTarget "StopTheNag macOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A4D9A10B258A02B4009D7004 /* Debug */,

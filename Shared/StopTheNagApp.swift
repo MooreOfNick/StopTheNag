@@ -2,12 +2,12 @@ import SwiftUI
 import SafariServices
 
 @main
-struct HushApp: App {
+struct StopTheNagApp: App {
     #if os(macOS)
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     #endif
 
-    let contentBlockerIdentifier = "\(Bundle.main.bundleIdentifier ?? "se.oblador.Hush").ContentBlocker"
+    let contentBlockerIdentifier = "\(Bundle.main.bundleIdentifier ?? "com.mooreofnick.StopTheNag").ContentBlocker"
     let appState = AppState(initialContentBlockerEnabledState: .undetermined)
 
     init() {

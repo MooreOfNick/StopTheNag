@@ -14,10 +14,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A4D9A0FA258A02B4009D7004"
-               BuildableName = "Hush.app"
-               BlueprintName = "Hush macOS"
-               ReferencedContainer = "container:Hush.xcodeproj">
+               BlueprintIdentifier = "A4D9A0F2258A02B4009D7004"
+               BuildableName = "Stop The Nag.app"
+               BlueprintName = "StopTheNag iOS"
+               ReferencedContainer = "container:StopTheNag.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -28,6 +28,16 @@
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES">
       <Testables>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A43F418125975CFD0043E80E"
+               BuildableName = "StopTheNagUITests.xctest"
+               BlueprintName = "StopTheNagUITests"
+               ReferencedContainer = "container:StopTheNag.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
@@ -44,10 +54,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "A4D9A0FA258A02B4009D7004"
-            BuildableName = "Hush.app"
-            BlueprintName = "Hush macOS"
-            ReferencedContainer = "container:Hush.xcodeproj">
+            BlueprintIdentifier = "A4D9A0F2258A02B4009D7004"
+            BuildableName = "Stop The Nag.app"
+            BlueprintName = "StopTheNag iOS"
+            ReferencedContainer = "container:StopTheNag.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,10 +71,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "A4D9A0FA258A02B4009D7004"
-            BuildableName = "Hush.app"
-            BlueprintName = "Hush macOS"
-            ReferencedContainer = "container:Hush.xcodeproj">
+            BlueprintIdentifier = "A4D9A0F2258A02B4009D7004"
+            BuildableName = "Stop The Nag.app"
+            BlueprintName = "StopTheNag iOS"
+            ReferencedContainer = "container:StopTheNag.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

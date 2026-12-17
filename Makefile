@@ -12,7 +12,7 @@ test_unit:
 	deno test
 
 test_ui:
-	xcodebuild test -project Hush.xcodeproj -scheme 'Hush iOS' -destination 'platform=iOS Simulator,name=iPhone 17'
+	xcodebuild test -project StopTheNag.xcodeproj -scheme 'StopTheNag iOS' -destination 'platform=iOS Simulator,name=iPhone 17'
 
 fetch_external:
 	deno run --allow-write=./data --allow-net scripts/fetch-external.js

@@ -1,5 +1,5 @@
 ! ----- "Open in app" / "Get the app" banners -----
-! Hush-maintained additions on top of data/vendor/adguard-mobile-app.txt
+! Stop The Nag additions on top of data/vendor/adguard-mobile-app.txt
 
 ! Branch.io Journeys banner (used by many news and shopping sites)
 ###branch-banner-iframe

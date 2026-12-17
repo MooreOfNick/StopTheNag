@@ -1,6 +1,6 @@
 import XCTest
 
-class HushUITests: XCTestCase {
+class StopTheNagUITests: XCTestCase {
     var app: XCUIApplication!
     var settingsApp: XCUIApplication!
 
@@ -30,11 +30,11 @@ class HushUITests: XCTestCase {
 
     private func toggleContentBlockerEnabled(isOn: Bool) throws {
         settingsApp.launch()
-        // Settings → Apps → Safari → Extensions → Hush → Allow Extension
+        // Settings → Apps → Safari → Extensions → Stop The Nag → Allow Extension
         scrollToAndTap("Apps")
         scrollToAndTap("Safari")
         scrollToAndTap("Extensions")
-        settingsApp.buttons["se.oblador.Hush.ContentBlocker"].firstMatch.tap()
+        settingsApp.buttons["com.mooreofnick.StopTheNag.ContentBlocker"].firstMatch.tap()
         let toggle = settingsApp.switches["Allow Extension"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 5), "Allow Extension switch not found")
         if toggle.value as? String != (isOn ? "1" : "0") {
