@@ -36,6 +36,12 @@ struct ContentView: View {
         .frame(maxWidth: 400)
         .onAppear { refreshIfActive(scenePhase) }
         .onChange(of: scenePhase, perform: refreshIfActive)
+        #if os(macOS)
+        // On macOS scenePhase doesn't change when the user returns from Safari.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            refreshIfActive(.active)
+        }
+        #endif
     }
 
     private func refreshIfActive(_ phase: ScenePhase) {
