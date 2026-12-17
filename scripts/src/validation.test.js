@@ -10,6 +10,7 @@ Deno.test("Rejects AdGuard scriptlets and procedural filters", () => {
       "tumblr.com#?#div:has(> a)",
       "pinterest.*##.footer a:upward(.footerButtons)",
       'example.com$$script[tag-content="app"]',
+      "[$path=/maps]google.com##.promo",
     ]
   ) {
     assertEquals(hasUnsupportedExtendedSyntax(line), true, line);

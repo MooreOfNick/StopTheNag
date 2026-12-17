@@ -1,9 +1,7 @@
 import { convert } from "./src/convert.js";
 
-// Order matters: exception rules ("@@" / "#@#") compile to Safari's
-// "ignore-previous-rules", which disables *every* earlier rule on that
-// domain. The app-banner list goes first so its exceptions can't switch off
-// cookie-notice rules.
+// Order matters: an exception rule ("@@" / "#@#") applies to its own list and
+// the ones before it, so later lists can override earlier exceptions.
 const LISTS = [
   "../data/vendor/adguard-mobile-app.txt",
   "../data/vendor/fanboy-cookiemonster.txt",
@@ -30,11 +28,9 @@ const IGNORED = readTextFile(resolveRelative(IGNORE_LIST)).split("\n");
 const stripIgnored = (string) =>
   string.split("\n").filter((rule) => !IGNORED.includes(rule)).join("\n");
 
-const converted = LISTS
+const lists = LISTS
   .map(resolveRelative)
   .map(readTextFile)
-  .map(stripIgnored)
-  .map(convert)
-  .flat();
+  .map(stripIgnored);
 
-console.log(stringify(converted));
+console.log(stringify(convert(...lists)));

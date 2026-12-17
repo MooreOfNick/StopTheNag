@@ -100,12 +100,15 @@ const mapOptionsToTrigger = (options) =>
                   `Domain option might not mix includes and excludes, got "${value}"`,
                 );
               }
-              return `*${punycode.toASCII(domain.substr(isExemption ? 1 : 0))}`;
+              return toASCIIDomain(domain.substr(isExemption ? 1 : 0));
             });
           if (!domains.length) {
             break;
           }
-          acc[isExemptedDomains ? "unless-domain" : "if-domain"] = domains;
+          Object.assign(
+            acc,
+            domainTrigger(isExemptedDomains ? "unless" : "if", domains),
+          );
           break;
         }
         case "third-party": {
@@ -163,7 +166,85 @@ const mapBlockLineToFilter = (line) => {
   };
 };
 
+const isWildcardDomain = (domain) => domain.endsWith(".*");
+
+const toASCIIDomain = (domain) =>
+  isWildcardDomain(domain)
+    ? `${punycode.toASCII(domain.slice(0, -2))}.*`
+    : punycode.toASCII(domain);
+
+// Safari's "if-domain" can't express "google.*", so match the page URL instead.
+// The optional group allows two-part suffixes such as "co.uk" or "com.au".
+const domainToTopURL = (domain) => {
+  const escape = (s) => s.replace(/[.\-]/g, "\\$&");
+  const host = isWildcardDomain(domain)
+    ? `${escape(domain.slice(0, -2))}\\.([a-z][a-z][a-z]?\\.)?[a-z]+`
+    : escape(domain);
+  return `^https?://([^/]+\\.)?${host}[:/]`;
+};
+
+const domainTrigger = (kind, domains) =>
+  domains.some(isWildcardDomain)
+    ? { [`${kind}-top-url`]: domains.map(domainToTopURL) }
+    : { [`${kind}-domain`]: domains.map((domain) => `*${domain}`) };
+
+// Whether a rule for `outer` also applies to `inner`.
+const covers = (outer, inner) => {
+  if (outer === inner) return true;
+  if (!isWildcardDomain(outer)) return inner.endsWith(`.${outer}`);
+  const name = outer.slice(0, -2).replace(/\./g, "\\.");
+  return new RegExp(`(^|\\.)${name}\\.([a-z]{2,3}\\.)?([a-z]+|\\*)$`).test(
+    inner,
+  );
+};
+
+const parseElementHide = (line) => {
+  if (line.startsWith("[$")) {
+    throw new Error(`Rule modifiers not supported, got "${line}"`);
+  }
+  const isAllow = isElementHideException(line);
+  const separator = isAllow
+    ? ELEMENT_HIDE_EXCEPTION_SEPARATOR
+    : ELEMENT_HIDE_SEPARATOR;
+  const [domains, selector] = line.split(separator);
+  if (hasUnsupportedSelectors(selector)) {
+    throw new Error(`Custom CSS extensions not supported, got "${line}"`);
+  }
+  const include = [];
+  const exclude = [];
+  for (const domain of domains.split(",").filter(Boolean)) {
+    if (isDomainExemption(domain)) {
+      exclude.push(toASCIIDomain(domain.slice(1)));
+    } else {
+      include.push(toASCIIDomain(domain));
+    }
+  }
+  if (isAllow && exclude.length) {
+    throw new Error(
+      `Negated domains in exceptions not supported, got "${line}"`,
+    );
+  }
+  return { isAllow, selector, include, exclude };
+};
+
+const hideRule = (selector, include, exclude) => ({
+  trigger: {
+    "url-filter": ".*",
+    ...(include.length
+      ? domainTrigger("if", include)
+      : exclude.length
+      ? domainTrigger("unless", exclude)
+      : {}),
+  },
+  action: { type: "css-display-none", selector },
+});
+
+// Converts a single rule. Element hiding exceptions have no Safari equivalent
+// on their own (they're applied by `convert`), so they return null.
 export const transformLine = (line) => {
+  if (line.startsWith("[$")) {
+    throw new Error(`Rule modifiers not supported, got "${line}"`);
+  }
   if (isExactAddressBlock(line)) {
     throw new Error(`Exact address block parsing not supported, got "${line}"`);
   }
@@ -175,33 +256,10 @@ export const transformLine = (line) => {
   }
 
   if (isElementHide(line) || isElementHideException(line)) {
-    const separator = isElementHideException(line)
-      ? ELEMENT_HIDE_EXCEPTION_SEPARATOR
-      : ELEMENT_HIDE_SEPARATOR;
-    const [domains, selector] = line.split(separator);
-    if (hasUnsupportedSelectors(selector)) {
-      throw new Error(`Custom CSS extensions not supported, got "${line}"`);
-    }
-    return {
-      trigger: {
-        "url-filter": ".*",
-        ...(domains
-          ? {
-            "if-domain": domains.split(",").map((domain) =>
-              `*${punycode.toASCII(domain)}`
-            ),
-          }
-          : {}),
-      },
-      action: isElementHideException(line)
-        ? {
-          type: "ignore-previous-rules",
-        }
-        : {
-          type: "css-display-none",
-          selector: selector,
-        },
-    };
+    const { isAllow, selector, include, exclude } = parseElementHide(line);
+    // Safari can't combine both; included domains win unless `convert` can
+    // resolve the exclusion.
+    return isAllow ? null : hideRule(selector, include, exclude);
   }
 
   // This is a block filter since we excluded all other possible types
@@ -223,10 +281,100 @@ export const transformLine = (line) => {
 
 const trim = (s) => s.trim();
 
-export function convert(data) {
-  return data
-    .split("\n")
-    .map(trim)
-    .filter(isRule)
-    .map(transformLine);
+// "@@||example.com^$generichide" turns off generic element hiding on a site.
+const GENERICHIDE_EXCEPTION = /^@@\|\|([^/^$*]+)\^?\$generichide$/;
+
+// Converts filter lists, given in order, into Safari content blocker rules.
+//
+// Safari's only exception mechanism, "ignore-previous-rules", switches off
+// every earlier rule that matches, not just the one being excepted. So element
+// hiding exceptions are instead applied by narrowing the domains of the rules
+// with the same selector, and all element hiding rules are emitted after the
+// network exceptions so that those can't cancel them.
+//
+// An exception applies to rules in its own list and in earlier lists, which
+// lets the lists that come later override it.
+export function convert(...lists) {
+  const network = [];
+  const hides = [];
+  const exceptions = new Map(); // selector -> [{ domains, list }]
+  const genericHideExceptions = []; // [{ domain, list }]
+
+  lists.forEach((data, list) => {
+    for (const line of data.split("\n").map(trim).filter(isRule)) {
+      const genericHide = line.match(GENERICHIDE_EXCEPTION);
+      if (genericHide) {
+        genericHideExceptions.push({
+          domain: toASCIIDomain(genericHide[1]),
+          list,
+        });
+      } else if (isElementHide(line) || isElementHideException(line)) {
+        const rule = parseElementHide(line);
+        if (rule.isAllow) {
+          const found = exceptions.get(rule.selector) || [];
+          found.push({ domains: rule.include, list });
+          exceptions.set(rule.selector, found);
+        } else {
+          hides.push({ ...rule, list });
+        }
+      } else {
+        network.push(transformLine(line));
+      }
+    }
+  });
+
+  const cosmetic = [];
+  // Rules with an exception on a subdomain of one of their domains, which
+  // can't be expressed in a single trigger. Keyed by the excepted domains.
+  const carved = new Map();
+
+  for (const { selector, include, exclude, list } of hides) {
+    const applicable = (exceptions.get(selector) || [])
+      .filter((e) => e.list >= list);
+    if (applicable.some((e) => !e.domains.length)) continue;
+
+    const excluded = [
+      ...new Set([
+        ...exclude,
+        ...applicable.flatMap((e) => e.domains),
+        ...(include.length ? [] : genericHideExceptions
+          .filter((e) => e.list >= list)
+          .map((e) => e.domain)),
+      ]),
+    ];
+
+    if (!include.length) {
+      cosmetic.push(hideRule(selector, [], excluded));
+      continue;
+    }
+
+    const remaining = include.filter((i) =>
+      !excluded.some((e) => covers(e, i))
+    );
+    if (!remaining.length) continue;
+
+    const subdomains = excluded
+      .filter((e) => remaining.some((i) => covers(i, e)))
+      .sort();
+    const rule = hideRule(selector, remaining, []);
+    if (subdomains.length) {
+      const key = subdomains.join(",");
+      if (!carved.has(key)) carved.set(key, { subdomains, rules: [] });
+      carved.get(key).rules.push(rule);
+    } else {
+      cosmetic.push(rule);
+    }
+  }
+
+  // These go first, so that their "ignore-previous-rules" only reaches the
+  // other carved out rules.
+  const prelude = [...carved.values()].flatMap(({ subdomains, rules }) => [
+    ...rules,
+    {
+      trigger: { "url-filter": ".*", ...domainTrigger("if", subdomains) },
+      action: { type: "ignore-previous-rules" },
+    },
+  ]);
+
+  return [...prelude, ...network, ...cosmetic];
 }

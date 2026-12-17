@@ -2,7 +2,7 @@ import {
   assertArrayIncludes,
   assertEquals,
 } from "https://deno.land/std@0.81.0/testing/asserts.ts";
-import { transformLine } from "./convert.js";
+import { convert, transformLine } from "./convert.js";
 
 Deno.test("Hide by id", () => {
   assertEquals(transformLine("###gdpr"), {
@@ -249,4 +249,73 @@ Deno.test("Converts IDNs to ASCII", () => {
       "url-filter": "xn\\-\\-allestrungen\\-9ib\\.ch([?/].*)?$",
     },
   });
+});
+
+const hide = (selector, trigger = {}) => ({
+  trigger: { "url-filter": ".*", ...trigger },
+  action: { type: "css-display-none", selector },
+});
+
+Deno.test("Element hiding exception only affects its own selector", () => {
+  assertEquals(convert("##.a\n##.b\nexample.com#@#.a"), [
+    hide(".a", { "unless-domain": ["*example.com"] }),
+    hide(".b"),
+  ]);
+});
+
+Deno.test("Element hiding exception narrows domain rules", () => {
+  assertEquals(convert("one.com,two.com##.a\none.com#@#.a"), [
+    hide(".a", { "if-domain": ["*two.com"] }),
+  ]);
+  assertEquals(convert("one.com##.a\none.com#@#.a"), []);
+  assertEquals(convert("##.a\n#@#.a"), []);
+});
+
+Deno.test("Later lists override earlier exceptions", () => {
+  assertEquals(convert("example.com#@#.a", "##.a"), [hide(".a")]);
+});
+
+Deno.test("Exception on a subdomain only cancels the rule it belongs to", () => {
+  assertEquals(convert("##.b\nexample.com##.a\nshop.example.com#@#.a"), [
+    hide(".a", { "if-domain": ["*example.com"] }),
+    {
+      trigger: { "url-filter": ".*", "if-domain": ["*shop.example.com"] },
+      action: { type: "ignore-previous-rules" },
+    },
+    hide(".b"),
+  ]);
+});
+
+Deno.test("Negated domains become unless-domain", () => {
+  assertEquals(transformLine("~example.com##.a"), {
+    ...hide(".a", { "unless-domain": ["*example.com"] }),
+  });
+});
+
+Deno.test("Wildcard TLDs match on the page URL", () => {
+  assertEquals(
+    transformLine("google.*##.a"),
+    hide(".a", {
+      "if-top-url": [
+        "^https?://([^/]+\\.)?google\\.([a-z][a-z][a-z]?\\.)?[a-z]+[:/]",
+      ],
+    }),
+  );
+});
+
+Deno.test("Element hiding rules follow network exceptions", () => {
+  assertEquals(
+    convert("##.a\n@@||example.com^").map((rule) => rule.action.type),
+    ["ignore-previous-rules", "css-display-none"],
+  );
+});
+
+Deno.test("generichide exempts a site from generic element hiding only", () => {
+  assertEquals(
+    convert("##.a\nexample.com##.b\n@@||example.com^$generichide"),
+    [
+      hide(".a", { "unless-domain": ["*example.com"] }),
+      hide(".b", { "if-domain": ["*example.com"] }),
+    ],
+  );
 });

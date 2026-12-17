@@ -32,5 +32,6 @@ const UNSUPPORTED_EXTENDED_SYNTAX = [
 ];
 
 export const hasUnsupportedExtendedSyntax = (line) =>
-  hasUnsupportedSelectors(line) ||
+  // AdGuard rule modifiers, such as "[$path=/maps]example.com##.a"
+  line.startsWith("[$") || hasUnsupportedSelectors(line) ||
   UNSUPPORTED_EXTENDED_SYNTAX.some((token) => line.includes(token));

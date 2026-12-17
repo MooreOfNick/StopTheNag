@@ -572,8 +572,6 @@ jiotv.com##.bannerContainer
 jiotv.com##div[class^="CtaBanner_"]
 op.gg##.w-full > div.items-center:has(> a[href^="https://itunes.apple.com/"])
 mega.nz##.application
-[$path=/maps]google.*##div[role="main"] > div.pL6he
-[$path=/maps]google.*##ul[role="list"] > li.bzdiDe
 nicegram.app##div[class^="app_hub_sc__sc_styles_position_"]:has(> a[href^="https://play.google.com/store/apps/details?id=app.nicegram"])
 jp.moony.com##header .CMP-CM05-block > .CMP-CM28-reference.parbase:has(a[href^="https://app.moony.com/"])
 bundeswehr.de##.SmartBanner
@@ -800,7 +798,6 @@ youdo.com##div[class^="MobileApp_wrapper"]
 msdmanuals.com##div[data-testid="marketing-block-container"]
 yomiraw.com,mangaraw.*##pwa-install
 yomiraw.com##button[aria-label*="App"]
-[$domain=/^(www\.)?dizibay\d+\.net$/]##div[class*="mobile-app-"]
 finance.sina.com.cn##.zc-app-btn
 finance.sina.com.cn##.tool-audio:has(> .fapp)
 disk.yandex.*##.DownloadMobileQR
@@ -860,7 +857,6 @@ cars.com##cars-app-banner
 insurancekhabar.com,eskisehir.net##a[href^="https://onelink.to"]
 thehalara.com###smart_banner_dom
 startpage.com##.privacy-extension-and-app-widget
-[$path=/metro]yandex.*##.metro-sidebar-view__mobile-share-container
 books.yandex.ru##div[class^="app-offer-banner_container"]
 autotrader.com##.smartBannerPlaceholder
 autotrader.com###hpSmartBanner
@@ -1541,7 +1537,6 @@ anime-sharing.com##.js-installPromptContainer
 m.k24klik.com###app-download-container
 epocacosmeticos.com##div[data-testid="baixe-app"]
 keirin.netkeiba.com###tipstarApeal_wrap
-[$path=/maps]google.com##div[jsaction*="promotion"]
 maps.google.com##div[jsaction*="promotion"]
 ebookjapan.yahoo.co.jp##.yjtopimg
 myoji-kamon.net##.omamoriAd
@@ -3425,7 +3420,6 @@ uslugi.yandex.ru##.DistributionCard-Container
 uslugi.yandex.ru##.MobAppStoreLinks
 !
 ! Yandex.Weather
-[$path=/pogoda]yandex.*##div[class^="App"][class*="Promo"]
 !
 ! auto.ru
 auto.ru##div[class^="AppInstallRoundedBanner"]
@@ -4007,7 +4001,6 @@ hh.ru##div[class^="magritte-card"]:has(a[href^="https://hhlink.onelink.me/"])
 m.unice.com##.appHead-item
 tiktok.com##div[class*="-DivBannerInVideo"]
 m.koupon.ai##div[class^="Banner__Frame"]
-[$path=/search]google.*##.fbar > div.Ww4FFb.diAzE
 nbg.gr##app-digital-banking-slider
 gomorgames.com,rexagames.com##i-pwa-install
 kurashi.yahoo.co.jp###_incidentsBousaiWeb2yjapp
@@ -4108,7 +4101,6 @@ shoprite.com##div[data-testid="smartBannerWrapper-testId"]
 startpage.com,doctoranytime.gr##.mobile-app-promo-banner
 vnexpress.net##.installvneapp
 altema.jp##.link-fixed
-[$path=/pogoda]yandex.*##div[class^="AppLeftPanelLinksClient_"]
 restaurantji.com###mobile_app
 mercari.com##body > div[class^="Overlay-"]
 mercari.com##div[data-testid="BottomScreenWrapper"]:has(> div[data-testid="DialogBody"] > div[data-testid="WebToAppDialog"])
