@@ -3,14 +3,14 @@
 ! ----- Cookie consent scripts -----
 
 ||jouw.postnl.nl/widgets/cookie-widget/bootstrap.js
-||sourcepointcmp.bloomberg.com$script
-||sourcepoint.theonion.com$script
-||d.sourcepoint.lbc.co.uk$script
-||contributions.guardianapis.com$script
+||sourcepointcmp.bloomberg.com^$script
+||sourcepoint.theonion.com^$script
+||d.sourcepoint.lbc.co.uk^$script
+||contributions.guardianapis.com^$script
 ||datacite.org/javascripts/consent.js
-||cmp2.macwelt.de$script
-||cmp.aftenposten.no$script
-||cmp.bt.no$script
+||cmp2.macwelt.de^$script
+||cmp.aftenposten.no^$script
+||cmp.bt.no^$script
 ||manomano.fr/consent.cookiebot.com/uc.js
 ||sourcepoint.theguardian.com/*/gdpr-tcf.*.js
 /wrapperMessagingWithoutDetection.js$domain=n-tv.de
@@ -81,19 +81,19 @@ bmeia.gv.at#@#.cookieman-modal
 clasohlson.com#@#js-cookie-notification
 qatarairways.com#@#cookieContainer
 
-@@||matomo.org
-@@||blog.mozilla.org
-@@||united-domains.de
-@@||terminix.com
-@@||evd-dormagen.de
-@@||gmx.net
-@@||web.de
-@@||wikifolio.com
-@@||technikmuseum.berlin
-@@||noyb.eu
+@@||matomo.org^
+@@||blog.mozilla.org^
+@@||united-domains.de^
+@@||terminix.com^
+@@||evd-dormagen.de^
+@@||gmx.net^
+@@||web.de^
+@@||wikifolio.com^
+@@||technikmuseum.berlin^
+@@||noyb.eu^
 @@||gdpr.internetbrands.com^$domain=flyertalk.com
 @@/cookiecontrol-$domain=videogameschronicle.com
-@@||cookie-notice$domain=offthebeatenpath.com
-@@||cookie_consent$domain=deepmind.com
-@@||cookie-consent$domain=jarokelo.hu
+@@cookie-notice$domain=offthebeatenpath.com
+@@cookie_consent$domain=deepmind.com
+@@cookie-consent$domain=jarokelo.hu
 @@||usercentrics.eu^$script,subdocument,xmlhttprequest,domain=liebherr.com

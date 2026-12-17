@@ -45,25 +45,43 @@ class StopTheNagUITests: XCTestCase {
         settingsApp.terminate()
     }
 
-    // The app only re-queries the content blocker state on foreground, and enabling
-    // the blocker can take a moment to settle, so re-foreground until it is shown.
-    private func assertAppShows(_ identifier: String, timeout: TimeInterval = 30) {
-        let deadline = Date().addingTimeInterval(timeout)
-        repeat {
-            app.activate()
-            if app.staticTexts[identifier].waitForExistence(timeout: 3) {
-                return
-            }
-            XCUIDevice.shared.press(.home)
-        } while Date() < deadline
-        XCTFail("App did not show \"\(identifier)\" within \(timeout)s")
+    private func assertAppShows(_ identifier: String) {
+        app.activate()
+        XCTAssertTrue(app.staticTexts[identifier].waitForExistence(timeout: 30))
+    }
+
+    @available(iOS 16.4, *)
+    private func assertSafariFixture(_ url: URL, enabled: Bool) {
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        safari.open(url.appending(queryItems: [URLQueryItem(name: "enabled", value: String(enabled))]))
+        let expected = enabled
+            ? "cookie hidden, banner hidden, banner script blocked, ordinary script ran"
+            : "cookie visible, banner visible, banner script ran, ordinary script ran"
+        XCTAssertTrue(safari.staticTexts[expected].waitForExistence(timeout: 20))
+        safari.links["Jump to form"].tap()
+        safari.buttons["Submit sample"].tap()
+        XCTAssertTrue(safari.staticTexts["Form submitted"].waitForExistence(timeout: 5))
     }
 
     func testSettingsIntegration() throws {
         app.launch()
-        try toggleContentBlockerEnabled(isOn: false)
-        assertAppShows("extension disabled")
-        try toggleContentBlockerEnabled(isOn: true)
-        assertAppShows("extension enabled")
+        for enabled in [false, true] {
+            try toggleContentBlockerEnabled(isOn: enabled)
+            assertAppShows(enabled ? "extension enabled" : "extension disabled")
+        }
+    }
+
+    @available(iOS 16.4, *)
+    func testSafariBlockingAndPageControls() throws {
+        guard let address = ProcessInfo.processInfo.environment["SAFARI_FIXTURE_URL"],
+              let url = URL(string: address) else {
+            throw XCTSkip("Use make test_ui to start the local Safari fixture")
+        }
+        app.launch()
+        for enabled in [false, true] {
+            try toggleContentBlockerEnabled(isOn: enabled)
+            assertAppShows(enabled ? "extension enabled" : "extension disabled")
+            assertSafariFixture(url, enabled: enabled)
+        }
     }
 }

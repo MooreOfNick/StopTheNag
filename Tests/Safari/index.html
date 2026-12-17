@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop The Nag Safari test</title>
+<h1>Safari blocker test</h1>
+<div id="privacy-policy-banner">Cookie notice</div>
+<div id="branch-banner-iframe">Open in app</div>
+<p id="result">Loading resources</p>
+<a href="#form">Jump to form</a>
+<div style="height:110vh"></div>
+<form id="form"><button>Submit sample</button></form>
+<p id="submitted"></p>
+<script>
+  function load(url) {
+    return new Promise(resolve => {
+      const script = document.createElement("script");
+      script.src = url;
+      script.onload = script.onerror = resolve;
+      document.head.appendChild(script);
+    });
+  }
+  const allowedURL = new URL("/images/br.app.link/promo.js", location.href);
+  allowedURL.hostname = "localhost";
+  Promise.all([load("/jquery.smartbanner.min.js"), load(allowedURL)]).then(() => {
+    const visible = id => document.getElementById(id).getBoundingClientRect().height > 0;
+    const results = [
+      visible("privacy-policy-banner") ? "cookie visible" : "cookie hidden",
+      visible("branch-banner-iframe") ? "banner visible" : "banner hidden",
+      window.bannerScript ? "banner script ran" : "banner script blocked",
+      window.ordinaryScript ? "ordinary script ran" : "ordinary script blocked"
+    ];
+    document.getElementById("result").textContent = results.join(", ");
+  });
+  document.getElementById("form").onsubmit = event => {
+    event.preventDefault();
+    document.getElementById("submitted").textContent = "Form submitted";
+  };
+</script>
+</html>

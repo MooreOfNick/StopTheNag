@@ -1,7 +1,4 @@
-import {
-  assertArrayIncludes,
-  assertEquals,
-} from "https://deno.land/std@0.81.0/testing/asserts.ts";
+import { assertEquals } from "https://deno.land/std@0.81.0/testing/asserts.ts";
 import { convert, transformLine } from "./convert.js";
 
 Deno.test("Hide by id", () => {
@@ -75,10 +72,94 @@ Deno.test("Block filter escapes special characters", () => {
   });
 });
 
+Deno.test("Domain anchors match the request hostname for blocks and exceptions", () => {
+  for (const prefix of ["", "@@"]) {
+    const rule = transformLine(prefix + "||br.app.link^$third-party");
+    const matches = new RegExp(rule.trigger["url-filter"], "i");
+    assertEquals(rule.action.type, prefix ? "ignore-previous-rules" : "block");
+    assertEquals(rule.trigger["load-type"], ["third-party"]);
+    for (
+      const url of [
+        "https://br.app.link",
+        "https://one.two.br.app.link/promo",
+        "http://br.app.link:8080/promo",
+        "https://user:pass@br.app.link/promo",
+      ]
+    ) assertEquals(matches.test(url), true, url);
+    for (
+      const url of [
+        "https://cdn.example.test/images/br.app.link/promo",
+        "https://otherbr.app.link/promo",
+        "https://br.app.link.example/promo",
+        "https://example.test/?next=br.app.link/promo",
+        "https://br.app.link:pass@example.test/promo",
+      ]
+    ) assertEquals(matches.test(url), false, url);
+  }
+});
+
+Deno.test("Host wildcards stop at the authority and path wildcards still cross slashes", () => {
+  const rule = transformLine("||kayak.*/privacy/*/banner$~third-party");
+  const matches = new RegExp(rule.trigger["url-filter"]);
+  assertEquals(rule.trigger["load-type"], ["first-party"]);
+  assertEquals(
+    matches.test("https://www.kayak.co.uk/privacy/a/b/banner"),
+    true,
+  );
+  assertEquals(
+    matches.test("https://kayak.test/unrelated/privacy/a/banner"),
+    false,
+  );
+  assertEquals(
+    matches.test("https://other.test/?q=kayak.com/privacy/a/banner"),
+    false,
+  );
+  assertEquals(
+    new RegExp(transformLine("/privacy/*/banner").trigger["url-filter"])
+      .test("https://other.test/pages/privacy/a/b/banner"),
+    true,
+  );
+});
+
+Deno.test("A domain exception leaves unrelated requests and cosmetic rules active", () => {
+  const rules = convert("/promo$script\n##.notice", "@@||br.app.link^$script");
+  const actions = (url) =>
+    rules.filter((rule) => new RegExp(rule.trigger["url-filter"]).test(url))
+      .map((rule) => rule.action.type);
+  assertEquals(actions("https://br.app.link/promo"), [
+    "block",
+    "ignore-previous-rules",
+    "css-display-none",
+  ]);
+  assertEquals(actions("https://cdn.example.test/br.app.link/promo"), [
+    "block",
+    "css-display-none",
+  ]);
+});
+
+Deno.test("Network exceptions cover their whole list and respect later overrides", () => {
+  const rules = convert("/banner", "@@||br.app.link^$script\n/promo", "/later");
+  assertEquals(rules.map((rule) => rule.action.type), [
+    "block",
+    "block",
+    "ignore-previous-rules",
+    "block",
+  ]);
+  assertEquals(rules[2].trigger["resource-type"], ["script"]);
+});
+
+function matchingRule(filter, url) {
+  const { action, trigger: { "url-filter": pattern, ...trigger } } =
+    transformLine(filter);
+  assertEquals(new RegExp(pattern).test(url), true, url);
+  return { action, trigger };
+}
+
 Deno.test("Block filter allows multiple options with domain exempts", () => {
   assertEquals(
-    transformLine(
+    matchingRule(
       "||ws.audioscrobbler.com^$third-party,domain=~last.fm|~lastfm.de|~lastfm.ru",
+      "https://ws.audioscrobbler.com/info",
     ),
     {
       action: {
@@ -93,7 +174,6 @@ Deno.test("Block filter allows multiple options with domain exempts", () => {
         "load-type": [
           "third-party",
         ],
-        "url-filter": "ws\\.audioscrobbler\\.com([?/].*)?$",
       },
     },
   );
@@ -101,17 +181,27 @@ Deno.test("Block filter allows multiple options with domain exempts", () => {
 
 Deno.test("Block filter with ^ in the middle of the pattern", () => {
   assertEquals(
-    transformLine(
+    matchingRule(
       "||thscore.co^*/backTop.",
+      "https://sub.thscore.co/a/backTop.js",
     ),
     {
       action: {
         type: "block",
       },
-      trigger: {
-        "url-filter": "thscore\\.co[?/].*\\/backTop\\.",
-      },
+      trigger: {},
     },
+  );
+});
+
+Deno.test("A separator inside a host-anchored filter cannot match credentials", () => {
+  const pattern =
+    transformLine("||thscore.co^*/backTop.").trigger["url-filter"];
+  const matches = new RegExp(pattern);
+  assertEquals(matches.test("https://thscore.co:8080/a/backTop.js"), true);
+  assertEquals(
+    matches.test("https://thscore.co:pass@example.test/a/backTop.js"),
+    false,
   );
 });
 
@@ -130,17 +220,22 @@ Deno.test("Block filter with wildcard", () => {
 });
 
 Deno.test("Block filter exempt", () => {
-  assertEquals(transformLine("@@||consent.truste.com^$domain=economist.com"), {
-    action: {
-      type: "ignore-previous-rules",
+  assertEquals(
+    matchingRule(
+      "@@||consent.truste.com^$domain=economist.com",
+      "https://consent.truste.com/",
+    ),
+    {
+      action: {
+        type: "ignore-previous-rules",
+      },
+      trigger: {
+        "if-domain": [
+          "*economist.com",
+        ],
+      },
     },
-    trigger: {
-      "if-domain": [
-        "*economist.com",
-      ],
-      "url-filter": "consent\\.truste\\.com([?/].*)?$",
-    },
-  });
+  );
   assertEquals(
     transformLine("@@/wp-content/*/1x1.trans.gif$image,~third-party"),
     {
@@ -161,17 +256,19 @@ Deno.test("Block filter exempt", () => {
 });
 
 Deno.test("Block filter for third party", () => {
-  assertEquals(transformLine("||aimtell.com$third-party"), {
-    action: {
-      type: "block",
+  assertEquals(
+    matchingRule("||aimtell.com$third-party", "https://aimtell.com/"),
+    {
+      action: {
+        type: "block",
+      },
+      trigger: {
+        "load-type": [
+          "third-party",
+        ],
+      },
     },
-    trigger: {
-      "load-type": [
-        "third-party",
-      ],
-      "url-filter": "aimtell\\.com",
-    },
-  });
+  );
 });
 
 Deno.test("Block filter for negative resource types", () => {
@@ -195,7 +292,10 @@ Deno.test("Block filter for negative resource types", () => {
   });
 
   assertEquals(
-    transformLine("||privacy-mgmt.com^$third-party,domain=~11freunde.de"),
+    matchingRule(
+      "||privacy-mgmt.com^$third-party,domain=~11freunde.de",
+      "https://cdn.privacy-mgmt.com/",
+    ),
     {
       action: {
         type: "block",
@@ -207,7 +307,6 @@ Deno.test("Block filter for negative resource types", () => {
         "unless-domain": [
           "*11freunde.de",
         ],
-        "url-filter": "privacy\\-mgmt\\.com([?/].*)?$",
       },
     },
   );
@@ -241,14 +340,18 @@ Deno.test("Converts IDNs to ASCII", () => {
     },
   });
 
-  assertEquals(transformLine("@@||allestörungen.ch^$generichide"), {
-    action: {
-      type: "ignore-previous-rules",
+  assertEquals(
+    matchingRule(
+      "@@||allestörungen.ch^$generichide",
+      "https://xn--allestrungen-9ib.ch/",
+    ),
+    {
+      action: {
+        type: "ignore-previous-rules",
+      },
+      trigger: {},
     },
-    trigger: {
-      "url-filter": "xn\\-\\-allestrungen\\-9ib\\.ch([?/].*)?$",
-    },
-  });
+  );
 });
 
 const hide = (selector, trigger = {}) => ({

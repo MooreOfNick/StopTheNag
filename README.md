@@ -30,7 +30,8 @@ Open `StopTheNag.xcodeproj` and run the `StopTheNag iOS` or `StopTheNag macOS` s
 
 ```sh
 make test_unit      # blocklist unit tests
-make test_ui        # UI test in the iOS simulator
+make test_native    # archive both platforms and test status recovery and WebKit compilation
+make test_ui        # test Settings and Safari blocking with a local simulator fixture
 make blocklist      # print the compiled rules
 make fetch_external # update the third-party filter lists
 swift scripts/make-icons.swift # redraw the icons

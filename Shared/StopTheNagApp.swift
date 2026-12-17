@@ -1,5 +1,4 @@
 import SwiftUI
-import SafariServices
 
 @main
 struct StopTheNagApp: App {
@@ -7,45 +6,13 @@ struct StopTheNagApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     #endif
 
-    let contentBlockerIdentifier = "\(Bundle.main.bundleIdentifier ?? "com.mooreofnick.StopTheNag").ContentBlocker"
-    let appState = AppState(initialContentBlockerEnabledState: .undetermined)
-
-    init() {
-        SFContentBlockerManager.reloadContentBlocker(withIdentifier: contentBlockerIdentifier,
-            completionHandler: { (error) in
-                if let error = error {
-                    print("Failed to reload content blocker")
-                    print(error)
-                }
-        })
-    }
-
-    func refreshEnabledState() {
-        SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: contentBlockerIdentifier, completionHandler: { (state, error) in
-            if let error = error {
-                print("Failed to get content blocker state")
-                print(error)
-                DispatchQueue.main.async {
-                    appState.contentBlockerEnabledState = .undetermined
-                }
-            }
-            if let state = state {
-                DispatchQueue.main.async {
-                    appState.contentBlockerEnabledState = state.isEnabled ? .enabled : .disabled
-                }
-            }
-        })
-    }
+    @StateObject private var appState = AppState()
 
     var body: some Scene {
         #if os(macOS)
         WindowGroup {
             ContentView()
                 .environmentObject(appState)
-                .onAppear(perform: refreshEnabledState)
-                .onReceive(NotificationCenter.default.publisher(for: NSApplication.willBecomeActiveNotification)) { _ in
-                    refreshEnabledState()
-                }
                 .frame(
                     minWidth: 320,
                     idealWidth: 350,
@@ -67,10 +34,6 @@ struct StopTheNagApp: App {
                 Color.appBackgroundColor.ignoresSafeArea()
                 ContentView()
                     .environmentObject(appState)
-                    .onAppear(perform: refreshEnabledState)
-                    .onReceive(NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)) { _ in
-                        refreshEnabledState()
-                    }
             }
         }
         #endif

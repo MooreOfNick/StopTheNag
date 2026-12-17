@@ -149,19 +149,41 @@ const mapOptionsToTrigger = (options) =>
       return acc;
     }, {});
 
+const escapeFilterLiteral = (text) =>
+  text.replace(/[-\/\\$+?.()|[\]{}]/g, "\\$&");
+
 const mapFilterToRegExp = (filter) =>
-  punycode.toASCII(filter)
-    .replace(/[-\/\\$+?.()|[\]{}]/g, "\\$&")
+  escapeFilterLiteral(punycode.toASCII(filter))
     .replace(/\*/g, ".*")
     .replace(/\^$/, "([?/].*)?$")
     .replace(/\^/, "[?/]");
+
+// A domain anchor starts at a hostname label. Keep wildcards in the host
+// out of the path, and translate the rest as an ordinary URL filter.
+const domainAnchoredRegExp = (filter) => {
+  const [, host, suffix] = /^([^/:?#^]*)(.*)$/.exec(filter);
+  const hostPattern = punycode.toASCII(host).split("*").map(escapeFilterLiteral)
+    .join("[^/:?#@]*");
+  const prefix = "^[a-z][a-z0-9+.\\-]*://([^/?#@]*@)?([^/:?#@]+\\.)?";
+  const endOfHost = "(:[0-9]+)?([/?#].*)?$";
+  if (suffix === "^") return prefix + hostPattern + endOfHost;
+  // Without ^, the final hostname label may be a prefix.
+  if (!suffix) return prefix + hostPattern + "[^/:?#@]*" + endOfHost;
+  if (suffix.startsWith("^")) {
+    return prefix + hostPattern + "(:[0-9]+)?[/?#]" +
+      mapFilterToRegExp(suffix.slice(1));
+  }
+  return prefix + hostPattern + mapFilterToRegExp(suffix);
+};
 
 const mapBlockLineToFilter = (line) => {
   const [filter, options] = line.split(
     OPTION_SEPARATOR,
   );
   return {
-    "url-filter": mapFilterToRegExp(filter),
+    "url-filter": isBlock(filter)
+      ? domainAnchoredRegExp(filter.slice(BLOCK_PREFIX.length))
+      : mapFilterToRegExp(filter),
     ...mapOptionsToTrigger(options),
   };
 };
@@ -262,17 +284,8 @@ export const transformLine = (line) => {
     return isAllow ? null : hideRule(selector, include, exclude);
   }
 
-  // This is a block filter since we excluded all other possible types
-
-  // TODO: I don't understand the difference between || rules and
-  // those without. I think || will also match domain name and the others
-  // only path name, however currently we match the whole URL for both.
   return {
-    trigger: mapBlockLineToFilter(
-      line
-        .replace(/^@@/, "")
-        .replace(/^[|]{2}/, ""),
-    ),
+    trigger: mapBlockLineToFilter(line.replace(/^@@/, "")),
     action: {
       type: isException(line) ? "ignore-previous-rules" : "block",
     },
@@ -301,6 +314,7 @@ export function convert(...lists) {
   const genericHideExceptions = []; // [{ domain, list }]
 
   lists.forEach((data, list) => {
+    const networkExceptions = [];
     for (const line of data.split("\n").map(trim).filter(isRule)) {
       const genericHide = line.match(GENERICHIDE_EXCEPTION);
       if (genericHide) {
@@ -317,10 +331,15 @@ export function convert(...lists) {
         } else {
           hides.push({ ...rule, list });
         }
+      } else if (isException(line)) {
+        networkExceptions.push(transformLine(line));
       } else {
         network.push(transformLine(line));
       }
     }
+    // Safari ignores only preceding rules. Keep exceptions behind every block
+    // from their own list, but ahead of overrides from the next list.
+    network.push(...networkExceptions);
   });
 
   const cosmetic = [];

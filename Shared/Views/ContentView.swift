@@ -1,41 +1,56 @@
 import SwiftUI
 
 struct ContentView: View {
-    @EnvironmentObject var appState: AppState
+    @EnvironmentObject private var appState: AppState
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        VStack ( alignment: .leading, spacing: 40) {
+        VStack(alignment: .leading, spacing: 40) {
             Spacer()
-            VStack {
-                Image(self.appState.contentBlockerEnabledState == .disabled ? "Disabled" : "Enabled")
+            if appState.status == .enabled || appState.status == .disabled {
+                Image(appState.status == .enabled ? "Enabled" : "Disabled")
                     .resizable()
                     .renderingMode(.template)
                     .foregroundColor(.invertedBackgroundColor)
                     .frame(width: 200, height: 155)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityHidden(true)
             }
-            .frame(
-                maxWidth: .infinity,
-                alignment: .center
-            )
-            VStack { () -> AnyView? in
-                switch(self.appState.contentBlockerEnabledState) {
-                case .disabled: return AnyView(InstructionsView())
-                case .enabled: return AnyView(EnabledView())
-                case .undetermined: return nil
+            VStack(alignment: .leading, spacing: 12) {
+                switch appState.status {
+                case .checking:
+                    ProgressView("Checking Safari…")
+                case .disabled:
+                    InstructionsView()
+                case .enabled:
+                    EnabledView()
+                case .stateUnavailable:
+                    recoveryView("Couldn’t check Safari", message: "Try again to check whether Stop The Nag is enabled.")
+                case .reloadFailed:
+                    recoveryView("Rules couldn’t load", message: "The extension is enabled. Try again to load the latest blocking rules in Safari.")
                 }
             }
             .padding()
             Spacer()
         }
         .frame(maxWidth: 400)
+        .onAppear { refreshIfActive(scenePhase) }
+        .onChange(of: scenePhase, perform: refreshIfActive)
     }
-}
 
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView()
-            .environmentObject(AppState(initialContentBlockerEnabledState: .enabled))
-        ContentView()
-            .environmentObject(AppState(initialContentBlockerEnabledState: .disabled))
+    private func refreshIfActive(_ phase: ScenePhase) {
+        guard phase == .active else { return }
+        // All windows share the result, even if this window closes during the query.
+        Task { await appState.refresh(afterActivation: true) }
+    }
+
+    private func recoveryView(_ title: String, message: String) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title).font(.title)
+            Text(message)
+            Button("Retry") {
+                Task { await appState.refresh() }
+            }
+        }
     }
 }

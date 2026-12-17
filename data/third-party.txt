@@ -6,8 +6,8 @@
 
 ! TrustArc (trustarc.com)
 ! Discovered on zoom.us & forbes.com
-||consent-pref.trustarc.com$script
-||consent.trustarc.com$script
+||consent-pref.trustarc.com^$script
+||consent.trustarc.com^$script
 ||trustarc.com^$script,third-party
 
 ! Discovered on skd.se
@@ -28,7 +28,7 @@
 ConsentManager$script,third-party
 
 ! Discovered on spiegel.de
-||msg_without_detection$script
+msg_without_detection$script
 
 ! Google Login Widget
 ###credential_picker_container
