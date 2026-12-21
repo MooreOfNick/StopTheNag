@@ -26,3 +26,8 @@
 
 ! Discovered on www.skatteverket.se
 ###skv-cookie-banner
+
+! Discovered on nwtnhome.com
+! Pandectes GDPR Cookie Consent, a Shopify app that draws its banner inside
+! this custom element, so hiding the element hides the whole banner.
+##pandectes-cmp
