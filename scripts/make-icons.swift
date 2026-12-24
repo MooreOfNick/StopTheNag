@@ -26,12 +26,12 @@ let octagon: CGPath = {
 }()
 
 let bubble: CGPath = {
-    let body = CGPath(roundedRect: CGRect(x: 282, y: 420, width: 460, height: 280),
+    let body = CGPath(roundedRect: CGRect(x: 282, y: 372, width: 460, height: 280),
                       cornerWidth: 78, cornerHeight: 78, transform: nil)
     let tail = CGMutablePath()
-    tail.move(to: CGPoint(x: 365, y: 430))
-    tail.addLine(to: CGPoint(x: 346, y: 336))
-    tail.addLine(to: CGPoint(x: 489, y: 430))
+    tail.move(to: CGPoint(x: 365, y: 382))
+    tail.addLine(to: CGPoint(x: 346, y: 288))
+    tail.addLine(to: CGPoint(x: 489, y: 382))
     tail.closeSubpath()
     return body.union(tail)
 }()
@@ -39,7 +39,7 @@ let bubble: CGPath = {
 let dots: CGPath = {
     let path = CGMutablePath()
     for dx in [-105, 0, 105] {
-        path.addEllipse(in: CGRect(x: 512 + CGFloat(dx) - 34, y: 526, width: 68, height: 68))
+        path.addEllipse(in: CGRect(x: 512 + CGFloat(dx) - 34, y: 478, width: 68, height: 68))
     }
     return path
 }()
@@ -127,7 +127,7 @@ artwork("Enabled") { context in
 
 // Disabled: the nag on the loose.
 artwork("Disabled") { context in
-    context.translateBy(x: 100 - 512 * 0.37, y: 77.5 - 518 * 0.37)
+    context.translateBy(x: 100 - 512 * 0.37, y: 77.5 - 470 * 0.37)
     context.scaleBy(x: 0.37, y: 0.37)
     context.beginTransparencyLayer(auxiliaryInfo: nil)
     fill(context, bubble, rgb(0))
