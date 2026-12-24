@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test blocking · Stop The Nag</title>
+  <meta name="description" content="Check how Safari handles a sample cookie notice, app banner and banner script.">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><img src="apple-touch-icon.png" width="40" height="40" alt="">Stop The Nag</a>
+    <nav aria-label="Main"><a href="demo.html" aria-current="page">Test blocking</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  </header>
+  <main>
+    <p class="kicker">Safari test page</p>
+    <h1>Is blocking working?</h1>
+    <p class="lead">Open this page in Safari. With Stop The Nag on, both sample banners should disappear and the banner script should be blocked.</p>
+    <section class="panel" aria-labelledby="result">
+      <h2 id="result" role="status">Checking this page…</h2>
+      <noscript>Enable JavaScript and reload to see the test results.</noscript>
+      <div class="row">Cookie notice <strong id="first">Checking</strong></div>
+      <div class="row">App banner <strong id="second">Checking</strong></div>
+      <div class="row">Banner script <strong id="third">Checking</strong></div>
+      <div class="row">Ordinary script <strong id="fourth">Checking</strong></div>
+      <div id="privacy-policy-banner" class="sample">Sample notice · This site uses cookies.</div>
+      <div id="branch-banner-iframe" class="sample">Sample banner · Open in the app.</div>
+      <div class="actions">
+        <button type="button" onclick="location.reload()">Run again</button>
+        <a href="support.html">Setup and help</a>
+      </div>
+    </section>
+    <h2>Compare with blocking off</h2>
+    <p>Turn off Stop The Nag, reload this page, then turn it back on and reload. Other blockers can affect the results. This page can’t identify which extension is active.</p>
+    <p class="note">The samples don’t set cookies or open any apps. Results stay in this browser.</p>
+  </main>
+  <script src="ordinary.js"></script>
+  <script src="jquery.smartbanner.min.js" onerror="window.sampleFailed = true"></script>
+  <script src="demo.js"></script>
+  <footer>
+    <span>© 2026 Nick Moore</span>
+    <a href="https://github.com/MooreOfNick/StopTheNag#credits-and-licenses">Source code and licenses</a>
+  </footer>
+</body>
+</html>
