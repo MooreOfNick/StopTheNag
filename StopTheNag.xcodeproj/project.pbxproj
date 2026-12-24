@@ -81,6 +81,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		52BF17F3A15C4B79B08C74D2 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		A43F418225975CFD0043E80E /* StopTheNagUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StopTheNagUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A43F418425975CFD0043E80E /* StopTheNagUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StopTheNagUITests.swift; sourceTree = "<group>"; };
 		A43F418625975CFD0043E80E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -159,6 +160,7 @@
 		A4D9A0E6258A02B2009D7004 = {
 			isa = PBXGroup;
 			children = (
+				52BF17F3A15C4B79B08C74D2 /* Signing.xcconfig */,
 				A4D9A0EB258A02B2009D7004 /* Shared */,
 				A4D9A0F5258A02B4009D7004 /* iOS */,
 				A4D9A0FC258A02B4009D7004 /* macOS */,
@@ -608,6 +610,7 @@
 		};
 		A4D9A105258A02B4009D7004 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 52BF17F3A15C4B79B08C74D2 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -642,7 +645,6 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = WCJD798FTU;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -671,6 +673,7 @@
 		};
 		A4D9A106258A02B4009D7004 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 52BF17F3A15C4B79B08C74D2 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -705,7 +708,6 @@
 				COPY_PHASE_STRIP = NO;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = WCJD798FTU;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;

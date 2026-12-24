@@ -26,6 +26,8 @@ You need Xcode and [deno](https://deno.land):
 brew install deno
 ```
 
+For local signing, create `Signing.local.xcconfig` in the repository root with `DEVELOPMENT_TEAM = YOUR_TEAM_ID`. Both platforms use this optional, Git-ignored file for Debug and Release.
+
 Open `StopTheNag.xcodeproj` and run the `StopTheNag iOS` or `StopTheNag macOS` scheme.
 
 ```sh
