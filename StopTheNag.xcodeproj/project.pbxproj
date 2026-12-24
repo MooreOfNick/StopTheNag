@@ -456,18 +456,29 @@
 /* Begin PBXShellScriptBuildPhase section */
 		A4E2001D258A424100F0E52A /* Build block list */ = {
 			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
 			);
 			inputPaths = (
+				"$(SRCROOT)/Makefile",
+				"$(SRCROOT)/scripts/build-blocklist.js",
+				"$(SRCROOT)/scripts/src/convert.js",
+				"$(SRCROOT)/scripts/src/validation.js",
+				"$(SRCROOT)/data/ignored.txt",
+				"$(SRCROOT)/data/vendor/adguard-mobile-app.txt",
+				"$(SRCROOT)/data/vendor/fanboy-cookiemonster.txt",
+				"$(SRCROOT)/data/generic.txt",
+				"$(SRCROOT)/data/third-party.txt",
+				"$(SRCROOT)/data/site-specific.txt",
+				"$(SRCROOT)/data/app-banners.txt",
 			);
 			name = "Build block list";
 			outputFileListPaths = (
 			);
 			outputPaths = (
+				"$(CONFIGURATION_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/blockerList.json",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -475,18 +486,29 @@
 		};
 		A4E2FFD4258A401900F0E52A /* Build block list */ = {
 			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
 			);
 			inputPaths = (
+				"$(SRCROOT)/Makefile",
+				"$(SRCROOT)/scripts/build-blocklist.js",
+				"$(SRCROOT)/scripts/src/convert.js",
+				"$(SRCROOT)/scripts/src/validation.js",
+				"$(SRCROOT)/data/ignored.txt",
+				"$(SRCROOT)/data/vendor/adguard-mobile-app.txt",
+				"$(SRCROOT)/data/vendor/fanboy-cookiemonster.txt",
+				"$(SRCROOT)/data/generic.txt",
+				"$(SRCROOT)/data/third-party.txt",
+				"$(SRCROOT)/data/site-specific.txt",
+				"$(SRCROOT)/data/app-banners.txt",
 			);
 			name = "Build block list";
 			outputFileListPaths = (
 			);
 			outputPaths = (
+				"$(CONFIGURATION_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/blockerList.json",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
